@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="serika">
+    <div class="app">
+
+        <header class="nav">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+            </svg>
+            <h1 class="logo-text">typeflow<small>a typing test</small></h1>
+        </header>
+
+        <!-- Mode bar. JS ideas: aria-pressed toggles, .active class, data-time / data-words, hide/show groups -->
+        <div class="modebar" id="modebar">
+            <div class="group">
+                <button class="opt" type="button" id="punctuation-toggle" aria-pressed="false">@ punctuation</button>
+                <button class="opt" type="button" id="numbers-toggle" aria-pressed="false"># numbers</button>
+            </div>
+            <span class="divider"></span>
+            <div class="group">
+                <button class="opt active" type="button" data-mode="time">time</button>
+                <button class="opt" type="button" data-mode="words">words</button>
+            </div>
+            <span class="divider"></span>
+            <div class="group" id="time-options">
+                <button class="opt" type="button" data-time="15">15</button>
+                <button class="opt active" type="button" data-time="30">30</button>
+                <button class="opt" type="button" data-time="60">60</button>
+                <button class="opt" type="button" data-time="120">120</button>
+            </div>
+            <div class="group" id="word-options" hidden>
+                <button class="opt active" type="button" data-words="10">10</button>
+                <button class="opt" type="button" data-words="25">25</button>
+                <button class="opt" type="button" data-words="50">50</button>
+                <button class="opt" type="button" data-words="100">100</button>
+            </div>
+        </div>
+
+        <section class="typing-area" id="typing-area">
+            <p class="timer" id="timer">30</p>
+
+            <div class="words-box">
+                <!-- Letters go inside #words (spaces are letters too, so input index = letter index).
+                     Delete these starter spans once your JS builds them with createElement. -->
+                <div class="words" id="words">
+                    <span class="current letter">W</span>
+                    <span class="letter">e</span>
+                    <span class="letter">l</span>
+                    <span class="letter">c</span>
+                    <span class="letter">o</span>
+                    <span class="letter">m</span>
+                    <span class="letter">e</span>
+                </div>
+                <!-- Clicking this label focuses the input, no JS needed -->
+                <label class="focus-hint" for="input-field">Click here or press any key to focus</label>
+            </div>
+
+            <input type="text" id="input-field" class="hidden-input" autocomplete="off" autocapitalize="off"
+                spellcheck="false" aria-label="Type the words shown above" />
+
+            <button class="restart" id="reset-btn" type="button" aria-label="Restart test">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7" />
+                    <path d="M3 4v5h5" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- Results: show with results.hidden = false, and hide #typing-area -->
+        <section class="results" id="results" hidden>
+            <div class="big-stats">
+                <div class="stat">
+                    <span class="stat-label">wpm</span>
+                    <span class="stat-value" id="wpm-result">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">acc</span>
+                    <span class="stat-value" id="accuracy-result">0%</span>
+                </div>
+            </div>
+
+            <div class="small-stats">
+                <div class="stat"><span class="stat-label">test type</span><span class="stat-small" id="mode-result">-</span></div>
+                <div class="stat"><span class="stat-label">raw</span><span class="stat-small" id="raw-result">-</span></div>
+                <div class="stat"><span class="stat-label">characters</span><span class="stat-small" id="chars-result">-</span></div>
+                <div class="stat"><span class="stat-label">consistency</span><span class="stat-small" id="consistency-result">-</span></div>
+                <div class="stat"><span class="stat-label">time</span><span class="stat-small" id="time-result">-</span></div>
+            </div>
+
+            <button class="next-btn" id="next-btn" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+                next test
+            </button>
+            <p class="best" id="best-result"></p>
+        </section>
+
+        <footer class="footer">
+            <p class="hint"><kbd>tab</kbd> + <kbd>enter</kbd> restart test</p>
+            <div class="theme-picker">
+                <label for="theme-select">theme</label>
+                <select id="theme-select">
+                    <option value="serika">serika dark</option>
+                    <option value="dracula">dracula</option>
+                    <option value="nord">nord</option>
+                    <option value="light">light</option>
+                </select>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
