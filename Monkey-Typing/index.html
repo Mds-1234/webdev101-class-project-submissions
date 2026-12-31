@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master | Monkey Typing</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body data-theme="serika">
+
+    <header class="navbar">
+        <h1>⌨ Type<span>Master</span></h1>
+        <div class="theme-control">
+            <label for="theme-select">Theme</label>
+            <select id="theme-select">
+                <option value="serika">Serika Dark</option>
+                <option value="dracula">Dracula</option>
+                <option value="nord">Nord</option>
+                <option value="light">Light</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="settings">
+            <div class="setting-group">
+                <label for="mode-select">Mode</label>
+                <select id="mode-select">
+                    <option value="time">Time</option>
+                    <option value="words">Words</option>
+                </select>
+            </div>
+
+            <div class="setting-group" id="time-settings">
+                <label for="time-select">Duration</label>
+                <select id="time-select">
+                    <option value="15">15 seconds</option>
+                    <option value="30" selected>30 seconds</option>
+                    <option value="60">60 seconds</option>
+                    <option value="120">120 seconds</option>
+                </select>
+            </div>
+
+            <div class="setting-group" id="word-settings" hidden>
+                <label for="word-select">Word count</label>
+                <select id="word-select">
+                    <option value="10">10 words</option>
+                    <option value="25" selected>25 words</option>
+                    <option value="50">50 words</option>
+                    <option value="100">100 words</option>
+                </select>
+            </div>
+
+            <label class="toggle">
+                <input type="checkbox" id="punctuation-toggle">
+                Punctuation
+            </label>
+
+            <label class="toggle">
+                <input type="checkbox" id="numbers-toggle">
+                Numbers
+            </label>
+        </section>
+
+        <section class="test-area">
+            <div class="test-info">
+                <div>
+                    <span class="info-label">TIME LEFT</span>
+                    <strong id="timer">30</strong>
+                </div>
+                <div>
+                    <span class="info-label">WPM</span>
+                    <strong id="live-wpm">0</strong>
+                </div>
+                <div>
+                    <span class="info-label">ACCURACY</span>
+                    <strong id="live-accuracy">100%</strong>
+                </div>
+            </div>
+
+            <div id="text-display" class="text-display"
+                 aria-label="Text to type"></div>
+
+            <input
+                type="text"
+                id="input-field"
+                placeholder="Click here and start typing..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="Typing input"
+            >
+
+            <p class="keyboard-hint">
+                Press Tab + Enter or Esc to restart
+            </p>
+
+            <button id="reset-btn" class="reset-btn" type="button">
+                ↻ Restart Test
+            </button>
+        </section>
+
+        <section id="results" class="results" hidden>
+            <h2>Test Completed!</h2>
+            <p class="result-subtitle">Here is your typing performance.</p>
+
+            <div class="result-grid">
+                <div class="result-card">
+                    <span>Raw WPM</span>
+                    <strong id="result-raw">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>Net WPM</span>
+                    <strong id="result-net">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>Accuracy</span>
+                    <strong id="result-accuracy">0%</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>Consistency</span>
+                    <strong id="result-consistency">0%</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>Correct characters</span>
+                    <strong id="result-correct">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>Incorrect characters</span>
+                    <strong id="result-incorrect">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>Extra characters</span>
+                    <strong id="result-extra">0</strong>
+                </div>
+            </div>
+
+            <p id="personal-best" class="personal-best"></p>
+
+            <button id="result-restart-btn" class="reset-btn" type="button">
+                Try Again
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        Type Master — Practice makes progress.
+    </footer>
+
+</body>
+</html>
