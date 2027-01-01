@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Task Manager</h1>
+        <p class="sidebar-subtitle">Organize projects and tickets</p>
+      </div>
+
+      <form id="project-form" class="project-form" novalidate>
+        <label for="project-name-input" class="field-label">New Project</label>
+        <div class="project-input-row">
+          <input
+            type="text"
+            id="project-name-input"
+            placeholder="e.g. Website Redesign"
+            autocomplete="off"
+          >
+          <button type="submit" id="create-project-btn" class="btn btn-primary">Add</button>
+        </div>
+        <p id="project-error" class="error-text" aria-live="polite"></p>
+      </form>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-head">
+          <span>Projects</span>
+          <span id="project-count" class="badge-muted">0</span>
+        </div>
+        <ul id="project-list" class="project-list"></ul>
+        <p id="no-projects-msg" class="empty-sidebar-msg">No projects yet. Create one above.</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <h2 id="active-project-title">Select a project</h2>
+          <p id="completion-summary" class="completion-summary"></p>
+        </div>
+
+        <div class="workspace-actions">
+          <button type="button" id="rename-project-btn" class="btn btn-secondary" disabled>
+            Rename Project
+          </button>
+          <button type="button" id="delete-project-btn" class="btn btn-danger-outline" disabled>
+            Delete Project
+          </button>
+          <button type="button" id="new-ticket-btn" class="btn btn-primary" disabled>
+            + New Ticket
+          </button>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Ticket filters">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Search tickets</label>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search tickets by title or description..."
+            disabled
+          >
+        </div>
+
+        <div class="filter-wrap">
+          <label for="priority-filter" class="filter-label">Priority:</label>
+          <select id="priority-filter" disabled>
+            <option value="All">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div id="ticket-count" class="ticket-count"></div>
+      </section>
+
+      <section id="ticket-area" class="ticket-area">
+        <div id="empty-state" class="empty-state">
+          <p id="empty-state-text">Select a project from the sidebar or create a new one to view and manage tickets.</p>
+        </div>
+        <div id="ticket-list" class="ticket-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="ticket-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-heading">Create Ticket</h3>
+        <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="ticket-form" novalidate>
+        <div class="form-group">
+          <label for="ticket-title" class="field-label">Title</label>
+          <input type="text" id="ticket-title" placeholder="Short summary (3-60 characters)" autocomplete="off">
+          <p id="title-error" class="error-text"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-description" class="field-label">Description</label>
+          <textarea id="ticket-description" rows="4" placeholder="Describe the task (5-300 characters)"></textarea>
+          <p id="description-error" class="error-text"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-priority" class="field-label">Priority</label>
+          <select id="ticket-priority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <p id="priority-error" class="error-text"></p>
+        </div>
+
+        <p id="form-general-error" class="error-text"></p>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="submit-ticket-btn" class="btn btn-primary">Create Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="rename-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rename-modal-heading">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="rename-modal-heading">Rename Project</h3>
+        <button type="button" id="close-rename-btn" class="icon-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="rename-form" novalidate>
+        <div class="form-group">
+          <label for="rename-project-input" class="field-label">Project Name</label>
+          <input type="text" id="rename-project-input" placeholder="3-30 characters" autocomplete="off">
+          <p id="rename-error" class="error-text"></p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancel-rename-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
