@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Master | Monkeytype Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header & Timer Mode Buttons (15s / 30s / 60s) -->
+    <header class="header">
+      <h1>Type Master</h1>
+      <div class="timer-modes">
+        <button type="button" class="mode-btn" data-time="15">15s</button>
+        <button type="button" class="mode-btn active" data-time="30">30s</button>
+        <button type="button" class="mode-btn" data-time="60">60s</button>
+      </div>
+    </header>
+
+    <!-- Timer & Stats Display -->
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer-display">30s</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">WPM</span>
+        <span class="stat-value" id="wpm-display">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value" id="accuracy-display">-</span>
+      </div>
+    </section>
+
+    <!-- Typing Area (Highlights on focus, dims on blur) -->
+    <main id="typing-area" class="typing-area dimmed">
+      <p id="focus-message" class="focus-message">
+        Click inside the input box below to focus and start typing
+      </p>
+
+      <!-- Dynamic <span class="letter"> elements are appended here by script.js -->
+      <div id="words-container" class="words-container"></div>
+
+      <input
+        type="text"
+        id="input-field"
+        placeholder="Type here (timer starts on first keystroke)..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+      >
+    </main>
+
+    <!-- Result Message (Shown when timer ends or text is completed) -->
+    <section id="result-box" class="result-box hidden">
+      <h2 id="result-title">Test Completed!</h2>
+      <p id="result-stats"></p>
+    </section>
+
+    <!-- Reset Button & Shortcut Hints -->
+    <div class="controls">
+      <button type="button" id="reset-btn" class="reset-btn">Reset</button>
+      <p class="shortcuts">
+        Shortcuts: <kbd>Esc</kbd> or <kbd>Tab</kbd> + <kbd>Enter</kbd> to reset &bull; <kbd>Backspace</kbd> to delete
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
