@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="serika-dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>type master</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between px-4 sm:px-8 py-6 transition-colors duration-200 select-none">
+
+  <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <svg class="w-7 h-7 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+        <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"></path>
+      </svg>
+      <h1 class="text-2xl font-bold tracking-tight main-text">type master</h1>
+    </div>
+
+    <div class="flex items-center gap-3 text-sm">
+      <div id="pb-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-md panel-bg sub-text" title="Personal best for current mode">
+        <span>pb:</span>
+        <span id="pb-value" class="font-semibold accent-text">--</span>
+        <span>wpm</span>
+      </div>
+
+      <button id="sound-toggle" type="button" class="px-3 py-1.5 rounded-md panel-bg sub-text hover-main transition-colors cursor-pointer" title="Toggle keystroke sound">
+        sound: off
+      </button>
+
+      <label for="theme-select" class="sr-only">Theme</label>
+      <select id="theme-select" class="px-3 py-1.5 rounded-md panel-bg sub-text hover-main outline-none cursor-pointer transition-colors">
+        <option value="serika-dark">serika dark</option>
+        <option value="dracula">dracula</option>
+        <option value="nord">nord</option>
+        <option value="light">light</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="w-full max-w-5xl mx-auto flex-1 flex flex-col justify-center py-8">
+
+    <section id="mode-bar" class="mx-auto mb-10 px-4 py-2 rounded-lg panel-bg flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <button id="mod-punctuation" type="button" class="mode-btn px-2 py-1 rounded transition-colors cursor-pointer">@ punctuation</button>
+        <button id="mod-numbers" type="button" class="mode-btn px-2 py-1 rounded transition-colors cursor-pointer"># numbers</button>
+      </div>
+
+      <span class="hidden sm:inline-block w-0.5 h-4 divider-bg rounded"></span>
+
+      <div class="flex items-center gap-2">
+        <button data-mode="time" type="button" class="mode-type-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer active">time</button>
+        <button data-mode="words" type="button" class="mode-type-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">words</button>
+      </div>
+
+      <span class="hidden sm:inline-block w-0.5 h-4 divider-bg rounded"></span>
+
+      <div id="time-options" class="flex items-center gap-1.5">
+        <button data-value="15" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">15</button>
+        <button data-value="30" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer active">30</button>
+        <button data-value="60" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">60</button>
+        <button data-value="120" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">120</button>
+      </div>
+
+      <div id="words-options" class="hidden items-center gap-1.5">
+        <button data-value="10" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">10</button>
+        <button data-value="25" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer active">25</button>
+        <button data-value="50" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">50</button>
+        <button data-value="100" type="button" class="submode-btn mode-btn px-2 py-1 rounded transition-colors cursor-pointer">100</button>
+      </div>
+    </section>
+
+    <section id="typing-section" class="w-full">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div id="live-counter" class="text-2xl font-semibold accent-text">30</div>
+        <div id="live-wpm" class="text-sm sub-text opacity-0 transition-opacity duration-200">0 wpm</div>
+      </div>
+
+      <div id="typing-area" class="relative w-full rounded-lg p-3 sm:p-4 transition-all duration-200 cursor-text">
+        <input
+          type="text"
+          id="input-field"
+          class="sr-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Typing input"
+        >
+
+        <div id="words-viewport" class="relative overflow-hidden">
+          <div id="words-container" class="relative leading-relaxed tracking-wide break-words">
+            <span id="caret" class="caret" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div id="blur-overlay" class="hidden absolute inset-0 items-center justify-center rounded-lg backdrop-blur-[2px] cursor-pointer">
+          <span class="px-4 py-2 rounded-md panel-bg main-text text-sm font-medium shadow">
+            click here or press any key to focus
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <button id="reset-btn" type="button" class="group flex items-center gap-2 px-4 py-2 rounded-md sub-text hover-main transition-colors cursor-pointer" title="Restart test (Esc or Tab + Enter)">
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:-rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span class="text-sm">restart</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="results-section" class="hidden w-full max-w-3xl mx-auto">
+      <div class="rounded-xl panel-bg p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div>
+            <p id="result-mode-label" class="text-xs uppercase tracking-wider sub-text">time 30s</p>
+            <h2 class="text-xl font-semibold main-text mt-0.5">test complete</h2>
+          </div>
+          <span id="new-pb-tag" class="hidden px-2.5 py-1 rounded text-xs font-semibold accent-bg">new personal best!</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mb-6">
+          <div>
+            <div class="text-xs sub-text uppercase tracking-wider">wpm</div>
+            <div id="res-wpm" class="text-4xl sm:text-5xl font-bold accent-text mt-1">0</div>
+          </div>
+          <div>
+            <div class="text-xs sub-text uppercase tracking-wider">acc</div>
+            <div id="res-acc" class="text-4xl sm:text-5xl font-bold accent-text mt-1">0%</div>
+          </div>
+          <div>
+            <div class="text-xs sub-text uppercase tracking-wider">raw wpm</div>
+            <div id="res-raw" class="text-3xl sm:text-4xl font-semibold main-text mt-2">0</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-5 border-t border-white/10">
+          <div>
+            <div class="text-xs sub-text uppercase tracking-wider">characters</div>
+            <div id="res-chars" class="text-xl font-semibold main-text mt-1" title="correct / incorrect / extra">0/0/0</div>
+            <div class="text-[11px] sub-text mt-0.5">correct / incorrect / extra</div>
+          </div>
+          <div>
+            <div class="text-xs sub-text uppercase tracking-wider">consistency</div>
+            <div id="res-consistency" class="text-xl font-semibold main-text mt-1">0%</div>
+          </div>
+          <div>
+            <div class="text-xs sub-text uppercase tracking-wider">personal best</div>
+            <div id="res-pb" class="text-xl font-semibold main-text mt-1">-- wpm</div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-end gap-3">
+          <button id="results-restart-btn" type="button" class="px-5 py-2.5 rounded-md accent-bg text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer">
+            next test
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="w-full max-w-5xl mx-auto text-center text-xs sub-text flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+    <span><kbd class="kbd">tab</kbd> + <kbd class="kbd">enter</kbd> - restart test</span>
+    <span><kbd class="kbd">esc</kbd> - quick reset</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
