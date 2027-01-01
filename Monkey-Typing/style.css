@@ -1,0 +1,238 @@
+:root {
+    --bg: #27272a;
+    --panel: #303034;
+    --text: #f4f4f5;
+    --grey: #85858f;
+    --yellow: #facc15;
+    --green: #4ade80;
+    --red: #f87171;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* Main Layout */
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Roboto Mono", Consolas, monospace;
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+header,
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 56px;
+}
+
+h1 {
+    color: var(--yellow);
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+header p,
+.stats p,
+.hint,
+dt {
+    color: var(--grey);
+    font-size: 0.9rem;
+}
+
+#best,
+.stats span {
+    color: var(--yellow);
+}
+
+/* Typing Modes */
+.modes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+button {
+    font: inherit;
+    background: none;
+    color: var(--grey);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+button:hover {
+    color: var(--text);
+}
+
+button:focus-visible {
+    border-color: var(--yellow);
+    outline: none;
+}
+
+.mode.active {
+    color: var(--yellow);
+    background: var(--panel);
+}
+
+/* Statistics */
+.stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.stats span {
+    font-size: 1.5rem;
+    margin-left: 6px;
+}
+
+/* Typing Area */
+.typing-box {
+    position: relative;
+}
+
+#words {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: 8.1rem;
+    overflow: hidden;
+    font-size: 1.5rem;
+    line-height: 2.7rem;
+    color: var(--grey);
+    transition: opacity 0.2s;
+}
+
+.typing-box:not(:focus-within) #words {
+    opacity: 0.5;
+}
+
+/* Words and Characters */
+.word {
+    margin-right: 0.9rem;
+    white-space: nowrap;
+}
+
+.word span {
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+    margin-left: -2px;
+    margin-right: -2px;
+}
+
+.word span.correct {
+    color: var(--green);
+}
+
+.word span.incorrect {
+    color: var(--red);
+}
+
+.word span.extra {
+    color: var(--red);
+    opacity: 0.7;
+}
+
+.word.wrong {
+    text-decoration: underline var(--red);
+    text-underline-offset: 6px;
+}
+
+/* Cursor */
+.word span.caret {
+    border-left-color: var(--yellow);
+}
+
+.word span.caret-end {
+    border-right-color: var(--yellow);
+}
+
+/* Hidden Typing Input */
+#input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 16px;
+    cursor: text;
+}
+
+#input:disabled {
+    cursor: default;
+}
+
+/* Reset Button */
+#reset {
+    display: block;
+    margin: 24px auto 8px;
+    background: var(--panel);
+}
+
+.hint {
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Results */
+#results {
+    margin-top: 40px;
+    border-top: 1px solid var(--panel);
+    padding-top: 24px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+dd {
+    color: var(--yellow);
+    font-size: 1.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    header {
+        margin-bottom: 32px;
+    }
+
+    #words {
+        font-size: 1.2rem;
+    }
+
+    dl {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

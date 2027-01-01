@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Management App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>Task Manager</h1>
+    <input id="projectInput" placeholder="New project name">
+    <button id="addProjectBtn">Add Project</button>
+    <p id="projectError" class="error"></p>
+    <ul id="projectList"></ul>
+  </aside>
+
+  <main>
+    <header>
+      <h2 id="projectHeading">Select a project</h2>
+      <button id="renameBtn">Rename Project</button>
+      <button id="deleteProjectBtn" class="danger">Delete Project</button>
+      <button id="newTicketBtn">New Ticket</button>
+    </header>
+
+    <div class="tools">
+      <input id="searchInput" type="search" placeholder="Search tickets">
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option>All</option><option>High</option><option>Medium</option><option>Low</option>
+      </select>
+    </div>
+    <p id="countText"></p>
+    <p id="completionText"></p>
+    <div id="ticketList"></div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <form id="ticketForm" class="modal-box">
+      <h3 id="modalTitle">New Ticket</h3>
+      <label>Title <input id="titleInput"></label>
+      <label>Description <textarea id="descInput" rows="4"></textarea></label>
+      <label>Priority
+        <select id="priorityInput"><option>High</option><option selected>Medium</option><option>Low</option></select>
+      </label>
+      <p id="ticketError" class="error"></p>
+      <button type="submit" id="submitBtn">Create Ticket</button>
+      <button type="button" id="cancelBtn">Cancel</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
