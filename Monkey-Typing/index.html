@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #text { font-size: 24px; line-height: 1.6; max-width: 600px; white-space: pre-wrap; }
+        .correct { color: green; }
+        .incorrect { color: red; background: #fdd; }
+        .current { text-decoration: underline; }
+        #input-field { padding: 10px; font-size: 16px; width: 100%; max-width: 600px; box-sizing: border-box; }
+        #input-field.focused { border: 2px solid orange; }
+        button { margin-top: 12px; padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+
+<body>
+    <h1>Type Master</h1>
+    <p>Time left: <span id="time">30</span>s</p>
+    <div id="text"></div>
+    <input type="text" id="input-field" placeholder="Type here..." autocomplete="off" spellcheck="false">
+    <br>
+    <button type="button" id="reset-btn">Reset</button>
+    <h2 id="result"></h2>
+    <script src="./script.js"></script>
+</body>
+
+</html>
