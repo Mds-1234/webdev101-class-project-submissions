@@ -1,0 +1,233 @@
+/* Basic Reset & Monkeytype Dark Theme */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #323437;
+  color: #d1d0c5;
+  font-family: "Courier New", Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 780px;
+}
+
+/* Header & Timer Mode Buttons */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header h1 {
+  color: #e2b714;
+  font-size: 28px;
+}
+
+.timer-modes {
+  background-color: #2c2e31;
+  padding: 5px;
+  border-radius: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: #646669;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mode-btn:hover {
+  color: #d1d0c5;
+}
+
+.mode-btn.active {
+  background-color: #e2b714;
+  color: #323437;
+}
+
+/* Stats Bar */
+.stats-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  background-color: #2c2e31;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 13px;
+  color: #646669;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: bold;
+  color: #e2b714;
+}
+
+/* Typing Area & Focus / Blur Visual States */
+.typing-area {
+  background-color: #2c2e31;
+  border: 2px solid #3c3e42;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.typing-area.focused {
+  border-color: #e2b714;
+}
+
+.typing-area.dimmed .words-container {
+  opacity: 0.4;
+}
+
+.focus-message {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 14px;
+}
+
+.typing-area.focused .focus-message {
+  color: #e2b714;
+}
+
+/* Letter States (.correct, .incorrect, .current) */
+.words-container {
+  font-size: 24px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  user-select: none;
+  cursor: text;
+}
+
+.letter {
+  color: #646669;
+}
+
+.correct {
+  color: #4ade80;
+}
+
+.incorrect {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.2);
+}
+
+.current {
+  color: #ffffff;
+  border-bottom: 3px solid #e2b714;
+}
+
+/* Input Field */
+#input-field {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 17px;
+  background-color: #323437;
+  color: #ffffff;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  outline: none;
+}
+
+#input-field:focus {
+  border-color: #e2b714;
+}
+
+#input-field:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Result Box & Reset Controls */
+.result-box {
+  background-color: #2c2e31;
+  border-left: 4px solid #4ade80;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.result-box h2 {
+  font-size: 19px;
+  color: #4ade80;
+  margin-bottom: 6px;
+}
+
+.result-box p {
+  font-size: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.reset-btn {
+  background-color: #e2b714;
+  color: #323437;
+  border: none;
+  padding: 10px 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background-color: #f3c828;
+}
+
+.shortcuts {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+kbd {
+  background-color: #2c2e31;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: #e2b714;
+}
