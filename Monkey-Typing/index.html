@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Master</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Type Master</h1>
+    <p>Personal best: <span id="best">0</span> WPM</p>
+  </header>
+
+  <main>
+    <div class="modes">
+      <button class="mode" data-time="15">15s</button>
+      <button class="mode active" data-time="30">30s</button>
+      <button class="mode" data-time="60">60s</button>
+      <button class="mode" data-time="120">120s</button>
+    </div>
+
+    <div class="stats">
+      <p>Time <span id="time">30</span></p>
+      <p>WPM <span id="wpm">0</span></p>
+      <p>Accuracy <span id="accuracy">100</span>%</p>
+    </div>
+
+    <div class="typing-box">
+      <div id="words"></div>
+      <input type="text" id="input" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false" aria-label="Type the words shown">
+    </div>
+
+    <button id="reset">Restart test</button>
+    <p class="hint">Click the words and start typing. Press Esc, or Tab then Enter, to restart.</p>
+
+    <section id="results" hidden>
+      <h2>Results</h2>
+      <dl>
+        <div><dt>Net WPM</dt><dd id="net"></dd></div>
+        <div><dt>Raw WPM</dt><dd id="raw"></dd></div>
+        <div><dt>Accuracy</dt><dd id="final-accuracy"></dd></div>
+        <div><dt>Consistency</dt><dd id="consistency"></dd></div>
+        <div><dt>Correct characters</dt><dd id="correct"></dd></div>
+        <div><dt>Incorrect characters</dt><dd id="incorrect"></dd></div>
+        <div><dt>Extra characters</dt><dd id="extra"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

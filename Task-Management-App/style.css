@@ -1,0 +1,193 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+    background: #f3f5f8;
+    color: #1d2733;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    padding: 20px;
+    background: #203047;
+    color: white;
+}
+
+h1 {
+    font-size: 22px;
+}
+
+/* Input fields */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #b8c1cc;
+    border-radius: 4px;
+    font: inherit;
+}
+
+/* Buttons */
+button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    background: #2867b2;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.danger {
+    background: #b3261e;
+}
+
+/* Project List */
+#projectList {
+    list-style: none;
+    padding: 0;
+}
+
+#projectList button {
+    width: 100%;
+    margin-bottom: 6px;
+    text-align: left;
+    background: transparent;
+    overflow-wrap: anywhere;
+}
+
+#projectList button.active {
+    background: #2867b2;
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    padding: 24px;
+    min-width: 0;
+}
+
+header,
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+header h2 {
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Search and Filter */
+.tools {
+    margin-top: 20px;
+}
+
+.tools input {
+    flex: 1;
+    min-width: 160px;
+    width: auto;
+}
+
+.tools select {
+    width: auto;
+}
+
+/* Ticket Cards */
+.ticket {
+    background: white;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-left: 6px solid;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.High {
+    border-color: #d93025;
+}
+
+.Medium {
+    border-color: #f29900;
+}
+
+.Low {
+    border-color: #188038;
+}
+
+.ticket h4 {
+    margin: 0 0 6px;
+}
+
+/* Completed Tickets */
+.ticket.completed h4,
+.ticket.completed .desc {
+    text-decoration: line-through;
+    color: #6b7480;
+}
+
+/* Error Messages */
+.error {
+    color: #c5221f;
+    min-height: 1em;
+}
+
+.sidebar .error {
+    color: #ffb4ab;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.modal-box label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 650px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
