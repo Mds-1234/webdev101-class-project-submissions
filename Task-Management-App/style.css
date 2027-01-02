@@ -1,0 +1,320 @@
+* { box-sizing: border-box; }
+body {
+    --ground: #e8ebf2;
+    --ink: #192340;
+    --blue: #2c438d;
+    --high: #f5755a;
+    --medium: #ffc452;
+    --low: #93bdf3;
+    background: var(--ground);
+    color: var(--ink);
+    margin: 0;
+    font: 15px "Segoe UI", Arial, sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; background: transparent; padding: 0; }
+button:hover { text-decoration: underline; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #6488f5; outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
+input[type=text], input[type=search], textarea {
+    width: 100%;
+    min-width: 0;
+    color: var(--ink);
+    background: white;
+    border: 1px solid #c6cde0;
+    border-radius: 6px;
+    padding: 12px;
+}
+.primary-btn, .secondary-btn {
+    background: var(--blue);
+    color: white;
+    padding: 12px 18px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+.primary-btn:hover { background: #1d326e; text-decoration: none; }
+.secondary-btn { background: #e1e6f2; color: var(--ink); }
+[role=alert], .delete-project:hover, .delete-ticket-btn:hover { color: #b42924; }
+[role=alert]:empty { display: none; }
+
+/* Project navigation */
+.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { padding: 32px 20px; background: #1c2544; color: white; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h2 { font-size: 18px; letter-spacing: -.5px; }
+.brand small { color: #bac5e1; }
+.logo {
+    width: 33px;
+    height: 22px;
+    background: white;
+    border-left: 10px solid var(--high);
+    border-radius: 3px;
+    transform: rotate(-10deg);
+}
+.section-label, .breadcrumb, .next small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+.section-label { margin: 44px 0 14px; color: #bac5e1; }
+.projects { padding: 0; margin: 4px 0 18px; list-style: none; }
+.projects button, .overview {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 5px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.sidebar [aria-pressed=true] { background: var(--ground); color: var(--ink); font-weight: 600; }
+.project-form { display: grid; gap: 10px; border-top: 1px solid #465070; padding-top: 20px; }
+.sidebar .primary-btn { background: #ffc452; color: var(--ink); }
+.sidebar .primary-btn:hover { background: #ffda8c; }
+.sidebar .project-error { color: #ffb7aa; }
+
+/* Workspace */
+.workspace { width: 100%; max-width: 1350px; padding: 44px 6%; }
+.topbar, .panel-heading, .next, .filters, .project-actions, .rename-form, .ticket-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+.topbar, .panel-heading, .next { justify-content: space-between; }
+.topbar { padding-bottom: 26px; border-bottom: 1px solid #bdc6da; }
+.topbar > div, .next div { min-width: 0; }
+.breadcrumb, .ticket-count, .ticket-description, .details { color: #505c76; }
+h1 { font-size: 46px; letter-spacing: -1.8px; line-height: 1.15; margin: 6px 0; }
+.project-actions { margin-top: 12px; font-size: 14px; }
+.rename-form { margin-top: 8px; gap: 8px; }
+.rename-form input { font-size: 20px; font-weight: 600; }
+.panel-heading { margin: 24px 0 16px; }
+.panel-heading h2 { font-size: 21px; }
+.summary { font-size: 14px; }
+.filters input { flex: 1 1 250px; border: none; }
+.priorities { display: flex; gap: 2px; background: #d6ddec; padding: 4px; border-radius: 6px; }
+.priorities button { padding: 8px 12px; font-size: 14px; border-radius: 4px; font-weight: 600; }
+.priorities [aria-pressed=true] { background: var(--ink); color: white; }
+.priorities button:not([value=all])::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 11px;
+    margin-right: 6px;
+}
+[value=high]::before, .priority-high .ticket-header { background: var(--high); }
+[value=medium]::before, .priority-medium .ticket-header { background: var(--medium); }
+[value=low]::before, .priority-low .ticket-header { background: var(--low); }
+.ticket-count { margin: 14px 0; font-size: 14px; }
+.next { padding: 16px 22px; background: #d7dff5; margin-bottom: 20px; border-left: 4px solid var(--blue); }
+.next small { color: var(--blue); }
+.next h3 { margin: 3px 0; font-size: 20px; }
+.next span { font-size: 13px; }
+.next button { padding: 9px 14px; border: 1px solid var(--blue); border-radius: 5px; font-weight: 600; }
+.empty-art { width: 185px; margin: 60px auto 18px; }
+.empty-state { text-align: center; color: #505c76; }
+
+/* A coloured stub and a white paper body share one row. */
+.tickets { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.ticket-card {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    background: white;
+    border-radius: 7px;
+    text-align: left;
+}
+.ticket-header {
+    position: relative;
+    padding: 18px 12px;
+    background: #c4d2f3;
+    border-radius: 7px 0 0 7px;
+    border-right: 2px dashed #19234055;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.ticket-header small { font: bold 11px Consolas, monospace; letter-spacing: 2px; }
+.ticket-id, .ticket-header b { font: bold 26px Consolas, monospace; overflow-wrap: anywhere; max-width: 100%; }
+/* Circles the same colour as the workspace look like cutouts. */
+.ticket-header::before, .ticket-header::after, .completed .ticket-priority::after {
+    content: "";
+    position: absolute;
+    background: var(--ground);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    right: -8px;
+}
+.ticket-header::before { top: -7px; }
+.ticket-header::after { bottom: -7px; }
+.completed .ticket-priority::after { right: 6px; bottom: 13px; box-shadow: inset 0 2px 2px #0003; }
+.punched .ticket-priority::after { animation: punch .25s ease-out; }
+@keyframes punch {
+    from { transform: scale(1.7); }
+    to { transform: scale(1); }
+}
+.ticket-body { padding: 20px 24px; overflow-wrap: anywhere; }
+.ticket-title, .project-card strong { font-size: 19px; display: block; }
+.ticket-description, .details { display: block; white-space: pre-wrap; line-height: 1.5; margin: 5px 0; }
+.ticket-actions { margin-top: 14px; font-size: 14px; }
+.ticket-actions button { padding: 4px; color: #364365; background: none; font-weight: 500; }
+.status { display: flex; align-items: center; gap: 7px; margin-right: auto; cursor: pointer; }
+.status input { width: 17px; height: 17px; margin: 0; accent-color: var(--blue); }
+.completed { background: #f6f7fb; }
+.completed .ticket-title { color: #566079; text-decoration: line-through; }
+.project-card:hover { text-decoration: none; box-shadow: 0 3px 12px #1923401a; }
+.project-card:hover strong { text-decoration: underline; }
+progress { display: block; height: 10px; width: 100%; accent-color: var(--blue); }
+/* Modal */
+.create-ticket-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #183a3280;
+    padding: 16px;
+}
+
+.close-modal {
+    display: none;
+}
+
+.modal-content {
+    width: 440px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 14px;
+    background: white;
+    padding: 24px;
+    box-shadow: 0 12px 40px #00000025;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-heading h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.ticket-input-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ticket-input-form>label,
+legend {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 12px;
+    min-width: 0;
+}
+
+.priority-options {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.priority-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #dce4dc;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.priority {
+    appearance: none;
+    width: 30px;
+    height: 30px;
+    border: 3px solid white;
+    border-radius: 50%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.high {
+    background: #f5755a;
+}
+
+.medium {
+    background: #ffc452;
+}
+
+.low {
+    background: #93bdf3;
+}
+
+.priority:checked {
+    outline: 2px solid #183a32;
+    outline-offset: 2px;
+}
+
+.priority:focus-visible {
+    box-shadow: 0 0 0 5px #9dcbab;
+}
+
+.priority:checked::after {
+    content: '✓';
+    display: grid;
+    place-items: center;
+    color: white;
+    font-weight: bold;
+    height: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .app { grid-template-columns: 1fr; align-content: start; }
+    .workspace, .sidebar { padding: 20px; }
+    .section-label, .brand small { display: none; }
+    .brand { margin-bottom: 14px; }
+    .projects { display: flex; overflow-x: auto; margin: 4px 0 10px; }
+    .projects button { white-space: nowrap; }
+    .project-form { grid-template-columns: minmax(0, 1fr) auto; padding-top: 10px; }
+    .project-error { grid-column: 1 / -1; }
+    h1 { font-size: 34px; }
+}
+@media (max-width: 520px) {
+    .workspace, .sidebar { padding: 14px; }
+    .ticket-card { grid-template-columns: 78px minmax(0, 1fr); }
+    .ticket-header { padding: 12px 4px; font-size: 13px; }
+    .ticket-id { font-size: 20px; }
+    .completed .ticket-priority::after { bottom: 10px; right: 30px; }
+    .ticket-body { padding: 16px; }
+    .ticket-actions { gap: 8px; }
+    .status { width: 100%; }
+    .priorities { width: 100%; justify-content: space-between; }
+    .priorities button { padding: 8px 5px; font-size: 13px; }
+    .project-form .primary-btn { padding: 9px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .punched .ticket-priority::after { animation: none; }
+}
