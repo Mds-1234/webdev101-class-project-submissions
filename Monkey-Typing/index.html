@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Type Master | Typing practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="Paper">
+    <header>
+        <h1><svg viewBox="0 0 40 28" aria-hidden="true">
+            <rect x="1.5" y="2" width="37" height="24" rx="5"/>
+            <path d="M8 9h1m6 0h1m6 0h1m6 0h1M8 14h1m6 0h1m6 0h1m6 0h1M13 20h14"/>
+        </svg>Type <span>Master</span></h1>
+        <select aria-label="Theme" id="theme">
+            <option>Paper</option><option>Midnight</option>
+            <option>Lavender</option>
+            <option>Daylight</option>
+        </select>
+    </header>
+    <main>
+        <div class="settings">
+            <div id="modes">
+                <button aria-pressed="true" id="time">◷ Time</button>
+                <button aria-pressed="false" id="words">Aa Words</button>
+            </div>
+            <div id="options"></div>
+            <div>
+                <button id="punctuation" aria-pressed="false">@ Punctuation</button>
+                <button id="numbers" aria-pressed="false"># Numbers</button>
+            </div>
+        </div>
+        <section>
+            <div class="stats">
+                <strong id="progress"></strong>
+                <span><b id="speed">0</b> wpm</span>
+                <span><b id="accuracy">–</b> accuracy</span>
+                <button id="reset" title="Restart (Esc)" aria-label="Restart">↻</button>
+            </div>
+            <div id="practice">
+                <div id="passage"></div><span id="caret"></span>
+                <input id="input-field" aria-label="Type the passage" autocomplete="off"
+                    autocapitalize="off" spellcheck="false" autocorrect="off">
+            </div>
+            <div id="results" hidden aria-live="polite">
+                <h2>Test complete</h2>
+                <p id="summary"></p>
+                <button id="again">Try again ↵</button>
+            </div>
+        </section>
+        <div class="key-report">
+            <div>
+                <h2>Key check</h2>
+                <p id="misses">Missed keys will appear in red.</p>
+            </div>
+            <div id="keyboard" aria-hidden="true"></div>
+        </div>
+        <p id="hint">Start typing to begin</p>
+    </main>
+    <footer>
+        <span>Personal best &nbsp; <b id="best"></b></span>
+        <span><kbd>esc</kbd> Restart test</span>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
